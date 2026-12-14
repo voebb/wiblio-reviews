@@ -4,13 +4,12 @@ import { fn } from "@ember/helper";
 import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import didInsert from "@ember/render-modifiers/modifiers/did-insert";
-import { not } from "discourse/truth-helpers";
 import DButton from "discourse/ui-kit/d-button";
 import DModal from "discourse/ui-kit/d-modal";
 import { i18n } from "discourse-i18n";
-import { reviewError, saveReview } from "../lib/review-api";
-import ReviewCanvas from "../lib/review-canvas";
-import ReviewList from "./review-list";
+import { reviewError, saveReview } from "../lib/review-api.js";
+import ReviewCanvas from "../lib/review-canvas.js";
+import ReviewList from "./review-list.gjs";
 
 export default class ReviewModal extends Component {
   @tracked busy = false;
@@ -36,37 +35,6 @@ export default class ReviewModal extends Component {
 
   get disabled() {
     return this.busy || !this.editor || !this.comment.trim();
-  }
-
-  async #load(file) {
-    if (!file || this.busy) {
-      return;
-    }
-    this.busy = true;
-    this.error = null;
-    let image;
-    try {
-      if (
-        file.size > 16 * 1024 ** 2 ||
-        !["image/png", "image/jpeg", "image/webp"].includes(file.type)
-      ) {
-        throw new Error();
-      }
-      image = await createImageBitmap(file);
-      if (image.width * image.height > 40000000) {
-        throw new Error();
-      }
-      if (!this.isDestroying) {
-        this.editor = new ReviewCanvas(this.#canvas, image);
-        this.#requestId = crypto.randomUUID();
-        this.redact = false;
-      }
-    } catch {
-      this.error = i18n("wiblio_reviews.file_error");
-    } finally {
-      image?.close();
-      this.busy = false;
-    }
   }
 
   @action
@@ -176,6 +144,37 @@ export default class ReviewModal extends Component {
     }
   }
 
+  async #load(file) {
+    if (!file || this.busy) {
+      return;
+    }
+    this.busy = true;
+    this.error = null;
+    let image;
+    try {
+      if (
+        file.size > 16 * 1024 ** 2 ||
+        !["image/png", "image/jpeg", "image/webp"].includes(file.type)
+      ) {
+        throw new Error();
+      }
+      image = await createImageBitmap(file);
+      if (image.width * image.height > 40000000) {
+        throw new Error();
+      }
+      if (!this.isDestroying) {
+        this.editor = new ReviewCanvas(this.#canvas, image);
+        this.#requestId = crypto.randomUUID();
+        this.redact = false;
+      }
+    } catch {
+      this.error = i18n("wiblio_reviews.file_error");
+    } finally {
+      image?.close();
+      this.busy = false;
+    }
+  }
+
   <template>
     <DModal
       class="wiblio-reviews"
@@ -212,24 +211,29 @@ export default class ReviewModal extends Component {
                   class="btn-small"
                   @action={{fn this.tool false}}
                   @ariaPressed={{not this.redact}}
+                  @immediate={{true}}
                   @label="wiblio_reviews.mark"
                 />
                 <DButton
                   class="btn-small"
                   @action={{fn this.tool true}}
                   @ariaPressed={{this.redact}}
+                  @immediate={{true}}
                   @label="wiblio_reviews.redact"
                 />
                 <DButton
                   class="btn-small btn-flat"
                   @action={{this.undo}}
                   @disabled={{this.busy}}
+                  @immediate={{true}}
                   @label="wiblio_reviews.undo"
                 />
               </div>
             {{else}}
               <strong>{{i18n "wiblio_reviews.paste"}}</strong>
             {{/if}}
+            {{! A rectangle needs a start point. Only pointerup commits it. }}
+            {{! eslint-disable ember/template-no-pointer-down-event-binding }}
             <canvas
               aria-label={{i18n "wiblio_reviews.image"}}
               hidden={{not this.editor}}
@@ -239,6 +243,7 @@ export default class ReviewModal extends Component {
               {{on "pointerup" this.finish}}
               {{on "pointercancel" this.cancel}}
             ></canvas>
+            {{! eslint-enable ember/template-no-pointer-down-event-binding }}
             <label class="wiblio-reviews__file">
               {{i18n
                 (if
@@ -246,9 +251,9 @@ export default class ReviewModal extends Component {
                 )
               }}
               <input
-                type="file"
                 accept="image/png,image/jpeg,image/webp"
                 disabled={{this.busy}}
+                type="file"
                 {{on "change" this.choose}}
               />
             </label>
@@ -281,6 +286,7 @@ export default class ReviewModal extends Component {
               class="btn-primary"
               @action={{this.submit}}
               @disabled={{this.disabled}}
+              @immediate={{true}}
               @label="wiblio_reviews.send"
             />
           </div>

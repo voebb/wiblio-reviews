@@ -2,7 +2,7 @@
 
 require "vips"
 
-RSpec.describe "Wiblio Dev screenshot reports" do
+RSpec.describe WiblioReviews::ReportsController, type: :request do
   fab!(:reporter, :user)
   fab!(:other, :user)
   fab!(:admin)

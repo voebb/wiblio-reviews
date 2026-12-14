@@ -8,7 +8,7 @@
     white-space: nowrap;
   }
 
-  @media (max-width: 1050px) {
+  @media (width <= 1050px) {
     .d-button-label {
       display: none;
     }
@@ -167,8 +167,28 @@
     }
   }
 
-  &__text,
+  &__latest {
+    margin-top: 0.75em;
+    border-inline-start: 3px solid var(--tertiary);
+    padding: 0.6em 0.8em;
+    background: var(--primary-very-low);
+  }
+
+  &__latest,
+  &__meta,
   &__step {
+    overflow-wrap: anywhere;
+
+    p {
+      margin: 0.35em 0 0;
+    }
+
+    code {
+      white-space: normal;
+    }
+  }
+
+  &__text {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }

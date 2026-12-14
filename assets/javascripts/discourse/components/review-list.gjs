@@ -5,10 +5,9 @@ import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { ajax } from "discourse/lib/ajax";
-import { eq } from "discourse/truth-helpers";
 import DButton from "discourse/ui-kit/d-button";
 import { i18n } from "discourse-i18n";
-import { reportsPath, reviewError, saveReview } from "../lib/review-api";
+import { reportsPath, reviewError, saveReview } from "../lib/review-api.js";
 
 function stamp(date) {
   return new Date(date).toLocaleString(document.documentElement.lang || "de", {
@@ -62,16 +61,6 @@ export default class ReviewList extends Component {
             this.detail.status === "done" ||
             (state === "in_progress" && this.detail.status === "ready"))),
     }));
-  }
-
-  #show(item) {
-    this.detail = {
-      ...describe(item),
-      src: "data:image/png;base64," + item.png,
-      history: item.history.map(describe),
-    };
-    this.reason = "";
-    this.zoom = false;
   }
 
   @action
@@ -144,6 +133,17 @@ export default class ReviewList extends Component {
     }
   }
 
+  #show(item) {
+    this.detail = {
+      ...describe(item),
+      src: "data:image/png;base64," + item.png,
+      latest: item.history.length ? describe(item.history[0]) : null,
+      history: item.history.slice(1).map(describe),
+    };
+    this.reason = "";
+    this.zoom = false;
+  }
+
   <template>
     {{#if this.error}}<p
         class="alert alert-error"
@@ -163,7 +163,7 @@ export default class ReviewList extends Component {
           data-state={{this.detail.status}}
         >{{this.detail.state}}</span>
       </div>
-      <p class="wiblio-reviews__text"><strong>#{{this.detail.id}}
+      <p class="wiblio-reviews__meta"><strong>#{{this.detail.id}}
           ·
           {{this.detail.reporter}}</strong>
         ·
@@ -171,9 +171,9 @@ export default class ReviewList extends Component {
       <p class="wiblio-reviews__text">{{this.detail.comment}}</p>
       <div class="wiblio-reviews__preview">
         <button
-          class={{if this.zoom "is-zoomed"}}
           aria-label={{i18n "wiblio_reviews.zoom"}}
           aria-pressed={{this.zoom}}
+          class={{if this.zoom "is-zoomed"}}
           type="button"
           {{on "click" this.toggleZoom}}
         >
@@ -197,6 +197,21 @@ export default class ReviewList extends Component {
           ·
           <code title={{ctx.build}}>{{ctx.version}}</code></small>
       {{/let}}
+      {{#if this.detail.latest}}
+        {{#let this.detail.latest as |latest|}}
+          <div class="wiblio-reviews__latest">
+            <strong>{{latest.state}}</strong>
+            ·
+            {{latest.actor}}
+            ·
+            {{latest.date}}
+            {{#if latest.reason}}<p
+                class="wiblio-reviews__text"
+              >{{latest.reason}}</p>{{/if}}
+            {{#if latest.commit_refs}}<code>{{latest.commit_refs}}</code>{{/if}}
+          </div>
+        {{/let}}
+      {{/if}}
       {{#if this.detail.actions.length}}
         <label class="wiblio-reviews__description">
           {{i18n "wiblio_reviews.note"}}

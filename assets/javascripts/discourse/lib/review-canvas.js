@@ -22,34 +22,6 @@ export default class ReviewCanvas {
     this.#paint();
   }
 
-  #point(event) {
-    const rect = this.#surface.getBoundingClientRect();
-    return {
-      x: ((event.clientX - rect.left) * this.#surface.width) / rect.width,
-      y: ((event.clientY - rect.top) * this.#surface.height) / rect.height,
-    };
-  }
-
-  #paint(preview) {
-    const context = this.#surface.getContext("2d");
-    context.drawImage(this.#base, 0, 0);
-    for (const mark of preview ? [...this.#marks, preview] : this.#marks) {
-      const { x, y, width, height, redact } = mark;
-      if (redact) {
-        context.fillStyle = "#101014";
-        context.fillRect(x, y, width, height);
-      } else {
-        const weight = Math.max(2, this.#surface.width / 420);
-        context.lineWidth = weight + 2;
-        context.strokeStyle = "#fff";
-        context.strokeRect(x, y, width, height);
-        context.lineWidth = weight;
-        context.strokeStyle = "#db2046";
-        context.strokeRect(x, y, width, height);
-      }
-    }
-  }
-
   start(event, redact) {
     if (!event.isPrimary || event.button !== 0) {
       return;
@@ -107,6 +79,34 @@ export default class ReviewCanvas {
       const data = canvas.toDataURL("image/png").split(",")[1];
       if (data && data.length < 2650000) {
         return data;
+      }
+    }
+  }
+
+  #point(event) {
+    const rect = this.#surface.getBoundingClientRect();
+    return {
+      x: ((event.clientX - rect.left) * this.#surface.width) / rect.width,
+      y: ((event.clientY - rect.top) * this.#surface.height) / rect.height,
+    };
+  }
+
+  #paint(preview) {
+    const context = this.#surface.getContext("2d");
+    context.drawImage(this.#base, 0, 0);
+    for (const mark of preview ? [...this.#marks, preview] : this.#marks) {
+      const { x, y, width, height, redact } = mark;
+      if (redact) {
+        context.fillStyle = "#101014";
+        context.fillRect(x, y, width, height);
+      } else {
+        const weight = Math.max(2, this.#surface.width / 420);
+        context.lineWidth = weight + 2;
+        context.strokeStyle = "#fff";
+        context.strokeRect(x, y, width, height);
+        context.lineWidth = weight;
+        context.strokeStyle = "#db2046";
+        context.strokeRect(x, y, width, height);
       }
     }
   }

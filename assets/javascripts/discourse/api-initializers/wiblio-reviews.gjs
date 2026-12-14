@@ -3,7 +3,7 @@ import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { apiInitializer } from "discourse/lib/api";
 import DButton from "discourse/ui-kit/d-button";
-import ReviewModal from "../components/review-modal";
+import ReviewModal from "../components/review-modal.gjs";
 
 class ReviewButton extends Component {
   @service modal;
