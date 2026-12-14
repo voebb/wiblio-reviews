@@ -9,7 +9,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-DATABASE = Path.home() / ".local/state/wiblio-reviews/dev.sqlite3"
+DATABASE = Path.home() / "code/wiblio-dev-runtime/reviews/dev.sqlite3"
 STATES = ("open", "in_progress", "ready", "done")
 ACTIONS = {"open": ["in_progress"], "in_progress": ["ready", "open"],
            "ready": ["done", "in_progress"], "done": ["open"]}

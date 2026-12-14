@@ -17,7 +17,8 @@
 
 .wiblio-reviews {
   .d-modal__container {
-    width: min(46rem, 96vw);
+    --modal-max-width: 46rem;
+    --modal-width: min(46rem, 96vw);
   }
 
   [hidden] {
@@ -46,7 +47,7 @@
     .btn[aria-pressed="true"] {
       box-shadow: inset 0 -3px var(--tertiary);
       border-radius: 0;
-      color: var(--tertiary);
+      color: var(--primary);
     }
   }
 
@@ -54,11 +55,16 @@
     justify-content: space-between;
   }
 
+  .btn-primary:not(:disabled) {
+    background: var(--primary);
+    color: var(--secondary);
+  }
+
   &__tools {
     margin-bottom: 0.8em;
 
     .btn[aria-pressed="true"] {
-      background: var(--tertiary);
+      background: var(--primary);
       color: var(--secondary);
     }
   }
@@ -85,7 +91,8 @@
     display: block;
     margin: 0.5em auto 0;
     width: fit-content;
-    color: var(--tertiary);
+    color: var(--primary);
+    text-decoration: underline;
     cursor: pointer;
 
     &:focus-within {
@@ -156,7 +163,7 @@
     &[data-state="ready"],
     &[data-state="open"] {
       background: var(--tertiary-low);
-      color: var(--tertiary-high);
+      color: var(--primary);
     }
   }
 

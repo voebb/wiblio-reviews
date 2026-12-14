@@ -47,7 +47,7 @@ export default class ReviewList extends Component {
     this.load();
   }
 
-  get actions() {
+  get transitions() {
     return this.detail.actions.map((state) => ({
       state,
       label:
@@ -210,7 +210,7 @@ export default class ReviewList extends Component {
           ></textarea>
         </label>
         <div class="wiblio-reviews__tools">
-          {{#each this.actions as |choice index|}}
+          {{#each this.transitions as |choice index|}}
             <DButton
               class={{if index "btn-default" "btn-primary"}}
               @action={{fn this.change choice.state}}

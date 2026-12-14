@@ -8,7 +8,7 @@ module WiblioReviews
 
     def self.database
       raise "Use a temporary database for tests" if Rails.env.test?
-      File.join(Dir.home, ".local/state/wiblio-reviews/dev.sqlite3")
+      File.join(Dir.home, "code/wiblio-dev-runtime/reviews/dev.sqlite3")
     end
 
     def self.request(user, operation, data)
