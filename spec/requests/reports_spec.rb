@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "vips"
+
 RSpec.describe "Wiblio Dev screenshot reports" do
   fab!(:reporter, :user)
   fab!(:other, :user)
