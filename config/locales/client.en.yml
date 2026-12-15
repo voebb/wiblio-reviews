@@ -1,10 +1,10 @@
 en:
   js:
     wiblio_reviews:
-      title: "Wiblio Dev · Feedback"
+      title: "Wiblio · Feedback"
       report: "Report a bug"
       list: "Reports"
-      privacy: "Redact personal data before sending. Only you and the Dev team can see your report. The screenshot is saved on the VM when you send it."
+      privacy: "Redact personal data before sending. You, administrators and authorized developers can view the report. The screenshot is stored on this instance only when you submit it."
       paste: "Paste a screenshot (Ctrl + V) or drag it here"
       choose: "Choose an image"
       replace: "Replace image"
@@ -21,8 +21,8 @@ en:
       zoom: "Toggle image size"
       note: "Feedback"
       note_hint: "Add a short note to request review, return or reopen a report."
-      all_reports: "All Wiblio Dev reports"
-      mine: "Your Wiblio Dev reports"
+      all_reports: "All Wiblio reports"
+      mine: "Your Wiblio reports"
       empty: "No reports here yet."
       more: "Load older reports"
       file_error: "Use a PNG, JPEG or WebP up to 16 MB. Finish drawing before sending."
@@ -30,7 +30,7 @@ en:
       limit: "Too many reports. Try again later."
       conflict: "The report has changed. Open it again from the list."
       invalid: "Check the image, text and feedback and try again."
-      full: "Storage is full. Please contact the Dev team."
+      full: "Storage is full. Please contact an administrator."
       state:
         all: "All"
         open: "Open"

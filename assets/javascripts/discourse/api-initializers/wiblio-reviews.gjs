@@ -41,7 +41,10 @@ class ReviewButton extends Component {
 }
 
 export default apiInitializer((api) => {
-  if (api.getCurrentUser() && window.location.hostname === "dev.enstef.de") {
+  if (
+    api.getCurrentUser() &&
+    ["dev.enstef.de", "team.enstef.de"].includes(window.location.hostname)
+  ) {
     api.headerIcons.add("wiblio-reviews", ReviewButton, { before: "search" });
   }
 });

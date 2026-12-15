@@ -4,7 +4,7 @@ module WiblioReviews
   class ReportsController < ::ApplicationController
     requires_plugin "wiblio-reviews"
     before_action :ensure_logged_in
-    before_action :restrict_to_dev
+    before_action :ensure_review_site
 
     def index
       query(:index, status: params.fetch(:status, ""), before: Integer(params.fetch(:before, 0)))
@@ -51,11 +51,9 @@ module WiblioReviews
 
     private
 
-    def restrict_to_dev
+    def ensure_review_site
       response.headers["Cache-Control"] = "private, no-store"
-      unless Rails.env.test? || ENV["DISCOURSE_HOSTNAME"] == "dev.enstef.de"
-        raise Discourse::NotFound
-      end
+      raise Discourse::NotFound unless Store.database
     end
 
     def query(operation, data)
@@ -77,6 +75,10 @@ module WiblioReviews
           [name, value]
         end
       release = Rails.root.realpath.parent.basename.to_s
+      if ENV["DISCOURSE_HOSTNAME"] == "team.enstef.de"
+        info = JSON.parse(Rails.root.join("config/git-utils-overrides.json").read)
+        release = "team-#{info.fetch("wiblio_git_version").first(12)}"
+      end
       dimensions.merge(
         page: page,
         theme: Integer(data[:theme]),

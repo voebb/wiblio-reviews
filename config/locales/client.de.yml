@@ -1,10 +1,10 @@
 de:
   js:
     wiblio_reviews:
-      title: "Wiblio Dev · Feedback"
+      title: "Wiblio · Feedback"
       report: "Fehler melden"
       list: "Meldungen"
-      privacy: "Schwärze persönliche Daten vor dem Senden. Nur du und das Dev-Team sehen deine Meldung. Der Screenshot wird erst beim Senden auf der VM gespeichert."
+      privacy: "Schwärze persönliche Daten vor dem Senden. Du, die Administration und die zuständigen Entwickler können die Meldung sehen. Der Screenshot wird erst beim Senden auf dieser Instanz gespeichert."
       paste: "Screenshot einfügen (Strg + V) oder hierher ziehen"
       choose: "Bild auswählen"
       replace: "Bild ersetzen"
@@ -21,8 +21,8 @@ de:
       zoom: "Bildgröße wechseln"
       note: "Rückmeldung"
       note_hint: "Für Prüfung, Rückgabe und Wiedereröffnung ist ein kurzer Hinweis nötig."
-      all_reports: "Alle Meldungen aus Wiblio Dev"
-      mine: "Deine Meldungen aus Wiblio Dev"
+      all_reports: "Alle Meldungen aus Wiblio"
+      mine: "Deine Meldungen aus Wiblio"
       empty: "Hier gibt es noch keine Meldungen."
       more: "Ältere laden"
       file_error: "Verwende ein PNG-, JPEG- oder WebP-Bild bis 16 MB. Ziehe Markierungen vor dem Senden zu Ende."
@@ -30,7 +30,7 @@ de:
       limit: "Zu viele Meldungen in kurzer Zeit. Versuche es später erneut."
       conflict: "Die Meldung wurde inzwischen geändert. Öffne sie erneut in der Übersicht."
       invalid: "Prüfe Bild, Text und Rückmeldung und versuche es erneut."
-      full: "Die Sammlung ist voll. Bitte informiere das Dev-Team."
+      full: "Die Sammlung ist voll. Bitte informiere die Administration."
       state:
         all: "Alle"
         open: "Offen"

@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 # name: wiblio-reviews
-# about: Private screenshot reports for invited Wiblio Dev testers.
-# version: 1.0.0
+# about: Private screenshot reports for invited Wiblio testers.
+# version: 1.1.0
 # authors: enstef
 
 register_asset "stylesheets/wiblio-reviews.scss"
