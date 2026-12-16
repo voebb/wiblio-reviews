@@ -3,7 +3,9 @@
 # name: wiblio-reviews
 # about: Private screenshot reports for invited Wiblio testers.
 # version: 1.1.0
-# authors: enstef
+# authors: Wiblio
+
+# Developed by enstef.
 
 register_asset "stylesheets/wiblio-reviews.scss"
 register_svg_icon "bug"

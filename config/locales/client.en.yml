@@ -1,4 +1,9 @@
 en:
+  admin_js:
+    admin:
+      site_settings:
+        categories:
+          wiblio_reviews: "Wiblio Reviews"
   js:
     wiblio_reviews:
       title: "Wiblio · Feedback"
