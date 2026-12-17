@@ -1,2 +1,7 @@
 node_modules/
 __pycache__/
+/gems/
+/auto_generated/
+.eslintcache
+*.sqlite3
+*.sqlite3-*

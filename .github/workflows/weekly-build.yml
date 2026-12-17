@@ -1,0 +1,12 @@
+name: Weekly build
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 0" # Sunday, 03:00 UTC
+
+jobs:
+  ci:
+    uses: discourse/.github/.github/workflows/discourse-plugin.yml@v1
+    with:
+      core_ref: latest
