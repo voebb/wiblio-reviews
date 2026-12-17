@@ -1,15 +1,15 @@
 # Wiblio Reviews
 
-[![Discourse Plugin](https://github.com/voebb/wiblio-review/actions/workflows/discourse-plugin.yml/badge.svg?branch=main)](https://github.com/voebb/wiblio-review/actions/workflows/discourse-plugin.yml?query=branch%3Amain)
+[![Discourse Plugin](https://github.com/voebb/wiblio-reviews/actions/workflows/discourse-plugin.yml/badge.svg?branch=main)](https://github.com/voebb/wiblio-reviews/actions/workflows/discourse-plugin.yml?query=branch%3Amain)
 
 Wiblio testers can report an issue from the Discourse header, redact a screenshot and send it with a comment. Reporters can read their own reports. Administrators can review all reports, update their status and sign off on fixes.
 
 ## Installation
 
-The repository is called `wiblio-review`. The Discourse plugin ID and the existing route prefix are both `wiblio-reviews`. Clone into the matching directory from the Discourse root.
+From the Discourse root, clone the plugin into `plugins/wiblio-reviews`.
 
 ```sh
-git clone https://github.com/voebb/wiblio-review.git plugins/wiblio-reviews
+git clone https://github.com/voebb/wiblio-reviews.git plugins/wiblio-reviews
 ```
 
 The plugin uses libvips to validate and re-encode PNG files. The storage helper runs under `/usr/bin/python3` with the standard SQLite module. The Discourse service account needs write access to the configured storage directory.
